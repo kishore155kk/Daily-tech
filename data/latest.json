@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-23T00:00:00Z",
+  "mode": "initial-seed",
+  "total_items": 5,
+  "items": [
+    {
+      "id": "seed-1",
+      "title": "Tap 'Fetch Live Now' or '+ Add Source' to Paste New RSS Links Anytime",
+      "summary": "This static seed file updates automatically when your daily GitHub Action runs, when you tap Fetch Live Now, or when you paste a custom RSS feed URL inside the app.",
+      "url": "https://www.lens.org/",
+      "source": "Global Engineering Watch",
+      "category": "Patents - China",
+      "region": "Global",
+      "published": "2026-12-23T00:00:00Z",
+      "origin": "seed"
+    },
+    {
+      "id": "seed-2",
+      "title": "India Patent Office (IP India) Official Journal & Patent Search Portal",
+      "summary": "Tracks weekly Official Journal of the Patent Office publications and newly published Indian patent applications.",
+      "url": "https://ipindia.gov.in/journal-patent.htm",
+      "source": "IP India Official Patent Journal",
+      "category": "Patents - India",
+      "region": "India",
+      "published": "2026-12-23T00:00:00Z",
+      "origin": "seed"
+    },
+    {
+      "id": "seed-3",
+      "title": "Medical & Biotech Inventions — Surgical Robotics, Biosensors & NIH Breakthroughs",
+      "summary": "Aggregates biomedical patents from The Lens, arXiv Medical Physics (physics.med-ph), Medgadget medical devices, and NIH Research Matters.",
+      "url": "https://arxiv.org/list/physics.med-ph/recent",
+      "source": "Medical & Biotech Feed",
+      "category": "Medical & Biotech Inventions",
+      "region": "Global",
+      "published": "2026-12-23T00:00:00Z",
+      "origin": "seed"
+    },
+    {
+      "id": "seed-4",
+      "title": "arXiv Robotics (cs.RO) & Applied Physics Daily Preprints",
+      "summary": "Direct daily feed of kinematics, legged/spherical locomotion, soft actuators, and control theory without social media algorithmic filtering.",
+      "url": "https://arxiv.org/list/cs.RO/recent",
+      "source": "arXiv Robotics",
+      "category": "Mechanical & Robotics",
+      "region": "Global",
+      "published": "2026-12-23T00:00:00Z",
+      "origin": "seed"
+    },
+    {
+      "id": "seed-5",
+      "title": "EPO Espacenet & USPTO Patent Feeds",
+      "summary": "Monitors newly published European and US engineering, mechanical, and semiconductor patents.",
+      "url": "https://worldwide.espacenet.com/",
+      "source": "EPO / USPTO",
+      "category": "Patents - Europe",
+      "region": "Europe",
+      "published": "2026-12-23T00:00:00Z",
+      "origin": "seed"
+    }
+  ]
+}
