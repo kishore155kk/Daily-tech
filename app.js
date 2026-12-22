@@ -166,30 +166,43 @@ function mergeItems(existing, incoming) {
 }
 
 async function fetchRssViaRss2Json(source) {
-  const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(source.url)}`;
-  const res = await fetch(apiUrl);
+  const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(source.url)}`;
+  const res = await fetch(proxyUrl);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data = await res.json();
-  if (data.status !== "ok" || !Array.isArray(data.items)) {
-    throw new Error(data.message || "Feed parse failed");
-  }
-  return data.items.slice(0, 15).map((entry, idx) => {
+  const xmlText = await res.text();
+  const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+  if (doc.querySelector("parsererror")) throw new Error("Invalid XML");
+
+  const entries = Array.from(doc.querySelectorAll("item, entry")).slice(0, 15);
+  if (!entries.length) throw new Error("No entries found");
+
+  return entries.map((el, idx) => {
+    const title = el.querySelector("title")?.textContent?.trim() || "Untitled";
+    const linkEl = el.querySelector("link");
+    const link = linkEl?.getAttribute("href") || linkEl?.textContent?.trim() || source.url;
+    const rawDesc =
+      el.querySelector("description, summary, content")?.textContent || "";
     const tmp = document.createElement("div");
-    tmp.innerHTML = entry.description || entry.content || "";
+    tmp.innerHTML = rawDesc;
     const cleanSummary = (tmp.textContent || "").replace(/\s+/g, " ").trim().slice(0, 320);
+    const pubDate =
+      el.querySelector("pubDate, published, updated")?.textContent?.trim() ||
+      new Date().toISOString();
+
     return {
-      id: `${source.id}-${idx}-${entry.link}`,
-      title: (entry.title || "Untitled").trim(),
+      id: `${source.id}-${idx}-${link}`,
+      title,
       summary: cleanSummary,
-      url: entry.link || source.url,
+      url: link,
       source: source.name,
       category: source.category,
       region: source.region || "Global",
-      published: entry.pubDate || new Date().toISOString(),
+      published: pubDate,
       origin: source.isCustom ? "custom-live" : "safari-live",
     };
   });
 }
+
 
 async function fetchLiveFeeds(onlySources = null) {
   fetchLiveBtn.disabled = true;
