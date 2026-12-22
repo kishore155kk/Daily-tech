@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EngWatch" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Global Engineering, Medical & Patent Watch</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>Global Engineering, Medical & Patent Watch</h1>
+      <p id="statusText" class="status">Loading feed snapshot...</p>
+    </div>
+
+    <div class="actions">
+      <button id="fetchLiveBtn" class="btn btn-primary" type="button">
+        Fetch Live Now
+      </button>
+      <button id="addSourceBtn" class="btn btn-secondary" type="button">
+        + Add Source
+      </button>
+      <button id="triggerActionBtn" class="btn btn-secondary" type="button">
+        Run Server Scrape
+      </button>
+      <button id="settingsBtn" class="btn btn-ghost" type="button" aria-label="GitHub Sync Settings">
+        ⚙
+      </button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Filter patents, robotics, medical, biotech, CN/IN/US/EP, math, physics..."
+      autocomplete="off"
+    />
+    <div id="categoryChips" class="chips" role="tablist" aria-label="Feed Categories"></div>
+  </section>
+
+  <!-- Add Custom Source Modal -->
+  <dialog id="addSourceDialog" class="modal">
+    <form id="addSourceForm" class="modal-card">
+      <h2>Add Custom RSS / Feed Link</h2>
+      <p class="modal-note">
+        Paste any RSS/Atom feed URL (or a website URL—we'll auto-detect its RSS feed if needed).
+        Saved directly in your browser and fetched whenever you tap <strong>Fetch Live Now</strong>.
+      </p>
+      <label>
+        Feed or Website Link (URL) *
+        <input id="customSourceUrl" type="url" required placeholder="https://example.com/feed.xml" />
+      </label>
+      <label>
+        Source Name
+        <input id="customSourceName" type="text" placeholder="e.g. Nature Biomedical Engineering" />
+      </label>
+      <div class="row-2">
+        <label>
+          Category
+          <select id="customSourceCategory"></select>
+        </label>
+        <label>
+          Region
+          <select id="customSourceRegion">
+            <option value="Global">Global</option>
+            <option value="China">China</option>
+            <option value="India">India</option>
+            <option value="United States">United States</option>
+            <option value="Europe">Europe</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="saveCustomSourceBtn" class="btn btn-primary" type="submit">Add & Fetch</button>
+        <button id="closeAddSourceBtn" class="btn btn-ghost" type="button">Close</button>
+      </div>
+
+      <div class="saved-sources-box">
+        <h3>Your Added Sources (<span id="customCount">0</span>)</h3>
+        <div id="customSourcesList" class="custom-list"></div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- GitHub Action Settings Modal -->
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" class="modal-card">
+      <h2>Optional GitHub Action Trigger (For IP India & CNIPA)</h2>
+      <p class="modal-note">
+        <strong>Fetch Live Now</strong> fetches all built-in and custom RSS feeds directly in Safari.
+        To trigger the Python scraper on GitHub for HTML-only portals (IP India & CNIPA) with one tap, enter your repo details below (stored only in your iPhone Safari LocalStorage).
+      </p>
+      <label>
+        GitHub Username / Owner
+        <input id="ghOwner" type="text" placeholder="e.g. your-username" />
+      </label>
+      <label>
+        Repository Name
+        <input id="ghRepo" type="text" placeholder="e.g. global-engineering-watch" />
+      </label>
+      <label>
+        GitHub Fine-Grained Token (Actions: Read & Write)
+        <input id="ghToken" type="password" placeholder="github_pat_..." />
+      </label>
+      <div class="modal-actions">
+        <button id="saveSettingsBtn" class="btn btn-primary" type="button">Save</button>
+        <button id="closeSettingsBtn" class="btn btn-ghost" type="button">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <main id="feedContainer" class="feed-grid"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>

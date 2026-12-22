@@ -1,0 +1,9 @@
+{
+  "name": "Global Engineering, Medical & Patent Watch",
+  "short_name": "EngWatch",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "description": "Daily global patents (China, India, US, Europe) and unfiltered mechanical, robotics, medical, biotech, physics, mathematics, and CS headlines."
+}
