@@ -1,0 +1,195 @@
+{
+  "categories": [
+    "All",
+    "Patents - India",
+    "Patents - US",
+    "Patents - China",
+    "Patents - Europe",
+    "Mechanical & Robotics",
+    "Medical & Biotech Inventions",
+    "Mathematics & Physics",
+    "Computer Science & AI"
+  ],
+  "sources": [
+    {
+      "id": "lens-cn-patents",
+      "name": "The Lens — China (CN) Engineering & Robotics Patents",
+      "category": "Patents - China",
+      "region": "China",
+      "type": "rss",
+      "url": "https://www.lens.org/lens/search/patent/list?q=jurisdiction:CN+AND+(robotics+OR+mechanical+OR+actuator+OR+aerospace+OR+semiconductor)&p=0&n=20&s=pub_date&d=-&f=false&e=false&l=en&authorField=author&dateFilterField=publishedDate&orderBy=%2Bpub_date&presentation=false&preview=true&stemmed=true&useAuthorId=false&format=rss",
+      "browser_fetchable": true
+    },
+    {
+      "id": "lens-in-patents",
+      "name": "The Lens — India (IN) Patents",
+      "category": "Patents - India",
+      "region": "India",
+      "type": "rss",
+      "url": "https://www.lens.org/lens/search/patent/list?q=jurisdiction:IN&p=0&n=20&s=pub_date&d=-&f=false&e=false&l=en&dateFilterField=publishedDate&orderBy=%2Bpub_date&format=rss",
+      "browser_fetchable": true
+    },
+    {
+      "id": "lens-us-patents",
+      "name": "The Lens — United States (US) Engineering Patents",
+      "category": "Patents - US",
+      "region": "United States",
+      "type": "rss",
+      "url": "https://www.lens.org/lens/search/patent/list?q=jurisdiction:US+AND+(robotics+OR+mechanical+OR+propulsion+OR+quantum+OR+control+system)&p=0&n=20&s=pub_date&d=-&f=false&e=false&l=en&dateFilterField=publishedDate&orderBy=%2Bpub_date&format=rss",
+      "browser_fetchable": true
+    },
+    {
+      "id": "lens-ep-patents",
+      "name": "The Lens — European Patent Office (EP) Patents",
+      "category": "Patents - Europe",
+      "region": "Europe",
+      "type": "rss",
+      "url": "https://www.lens.org/lens/search/patent/list?q=jurisdiction:EP+AND+(robotics+OR+mechanical+OR+manufacturing+OR+physics+OR+sensor)&p=0&n=20&s=pub_date&d=-&f=false&e=false&l=en&dateFilterField=publishedDate&orderBy=%2Bpub_date&format=rss",
+      "browser_fetchable": true
+    },
+    {
+      "id": "lens-medical-patents",
+      "name": "The Lens — Global Medical Device & Biomedical Patents",
+      "category": "Medical & Biotech Inventions",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://www.lens.org/lens/search/patent/list?q=(medical+device+OR+surgical+robot+OR+prosthetic+OR+biosensor+OR+diagnostic+implant)&p=0&n=20&s=pub_date&d=-&f=false&e=false&l=en&dateFilterField=publishedDate&orderBy=%2Bpub_date&format=rss",
+      "browser_fetchable": true
+    },
+    {
+      "id": "uspto-news",
+      "name": "USPTO Official Patent & Innovation News",
+      "category": "Patents - US",
+      "region": "United States",
+      "type": "rss",
+      "url": "https://www.uspto.gov/blog/feed",
+      "browser_fetchable": true
+    },
+    {
+      "id": "epo-news",
+      "name": "European Patent Office (EPO) News & Espacenet Updates",
+      "category": "Patents - Europe",
+      "region": "Europe",
+      "type": "rss",
+      "url": "https://www.epo.org/en/news-events/news/rss.xml",
+      "browser_fetchable": true
+    },
+    {
+      "id": "ipindia-journal",
+      "name": "IP India Official Patent Journal & Public Notices",
+      "category": "Patents - India",
+      "region": "India",
+      "type": "html_ipindia",
+      "url": "https://ipindia.gov.in/journal-patent.htm",
+      "browser_fetchable": false
+    },
+    {
+      "id": "cnipa-news",
+      "name": "CNIPA China National Intellectual Property Updates",
+      "category": "Patents - China",
+      "region": "China",
+      "type": "html_cnipa",
+      "url": "https://english.cnipa.gov.cn/col/col2980/index.html",
+      "browser_fetchable": false
+    },
+    {
+      "id": "arxiv-robotics",
+      "name": "arXiv Robotics (cs.RO) Daily Submissions",
+      "category": "Mechanical & Robotics",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/cs.RO",
+      "browser_fetchable": true
+    },
+    {
+      "id": "ieee-spectrum-robotics",
+      "name": "IEEE Spectrum — Robotics & Automation",
+      "category": "Mechanical & Robotics",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "browser_fetchable": true
+    },
+    {
+      "id": "hackaday-engineering",
+      "name": "Hackaday — Mechanical, Hardware & Embedded Builds",
+      "category": "Mechanical & Robotics",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://hackaday.com/feed/",
+      "browser_fetchable": true
+    },
+    {
+      "id": "arxiv-med-physics",
+      "name": "arXiv Medical Physics & Biomedical Engineering (physics.med-ph)",
+      "category": "Medical & Biotech Inventions",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/physics.med-ph",
+      "browser_fetchable": true
+    },
+    {
+      "id": "arxiv-qbio",
+      "name": "arXiv Quantitative Biology & Bioengineering (q-bio.QM)",
+      "category": "Medical & Biotech Inventions",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/q-bio.QM",
+      "browser_fetchable": true
+    },
+    {
+      "id": "medgadget-news",
+      "name": "Medgadget — Medical Technology & Clinical Device Inventions",
+      "category": "Medical & Biotech Inventions",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://www.medgadget.com/feed",
+      "browser_fetchable": true
+    },
+    {
+      "id": "nih-research",
+      "name": "NIH Research Matters — Biomedical Breakthroughs",
+      "category": "Medical & Biotech Inventions",
+      "region": "United States",
+      "type": "rss",
+      "url": "https://www.nih.gov/news-events/nih-research-matters/feed",
+      "browser_fetchable": true
+    },
+    {
+      "id": "arxiv-physics",
+      "name": "arXiv Applied Physics & Fluid Dynamics (physics.app-ph)",
+      "category": "Mathematics & Physics",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/physics.app-ph",
+      "browser_fetchable": true
+    },
+    {
+      "id": "arxiv-math",
+      "name": "arXiv Optimization & Control Math (math.OC)",
+      "category": "Mathematics & Physics",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/math.OC",
+      "browser_fetchable": true
+    },
+    {
+      "id": "quanta-math-physics",
+      "name": "Quanta Magazine — Mathematics & Physics",
+      "category": "Mathematics & Physics",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://api.quantamagazine.org/feed/",
+      "browser_fetchable": true
+    },
+    {
+      "id": "arxiv-cs-ai",
+      "name": "arXiv Systems, Security & AI (cs.CR + cs.AI)",
+      "category": "Computer Science & AI",
+      "region": "Global",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/cs.CR+cs.AI",
+      "browser_fetchable": true
+    }
+  ]
+}
